@@ -1,70 +1,111 @@
-# Getting Started with Create React App
+# Basic React SPA Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple React single-page application (SPA) with three sections:
 
-## Available Scripts
+- **Metrics**
+- **DLQ (Dead Letter Queue)**
+- **Logs**
 
-In the project directory, you can run:
+The app polls APIs every 5 seconds, displays data in structured tables, and includes quality-of-life improvements such as memoized rendering, scrollable wide tables, and non-flashing updates.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### ✅ Metrics
+Displays key/value metrics in a clean layout.
 
-### `npm test`
+### ✅ DLQ
+Table view showing:
+- Job ID  
+- Status  
+- Owner ID  
+- Result  
+- Created At (epoch → UTC conversion)  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### ✅ Logs
+Shows structured log entries with:
+- Owner type  
+- Owner ID  
+- Level  
+- Message  
+- Meta  
+- Timestamp in UTC  
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠️ Installation
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 1. Clone the repo
+```bash
+git clone <your-repo-url>
+cd basic-react-spa
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-### `npm run eject`
+### 3. Start the development server
+```bash
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📂 Folder Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+src/
+  components/
+  views/
+  hooks/
+  services/
+  styles.css
+  App.jsx
+  index.jsx
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## 🔌 API Configuration
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Update `src/services/api.js`:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```js
+const AUTH_HEADERS = {
+  "x-user-auth": "<your-token>",
+  "Content-Type": "application/json"
+};
+```
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🧠 Avoiding Flashing on Poll
+Uses:
+- JSON diffing before updating state  
+- Memoized table rows  
+- No loading spinner during background polling  
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🎨 UI Enhancements
+- Sticky navbar  
+- Top scrollbar for wide tables  
+- Wrapped text columns  
+- Large working area  
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📦 Build for production
+```bash
+npm run build
+```
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📜 License
+MIT License.
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Saswata Haldar
